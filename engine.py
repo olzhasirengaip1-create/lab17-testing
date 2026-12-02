@@ -174,8 +174,8 @@ class Manager:
         try:
             try:
                 msg = json.loads(text)
-            except json.JSONDecodeError:
-                raise GameError("Некорректный JSON")
+            except json.JSONDecodeError as exc:
+                raise GameError("Некорректный JSON") from exc
             await self._dispatch(conn, msg)
         except GameError as e:
             await self._error(conn, str(e), e.code)
@@ -598,3 +598,4 @@ class Manager:
                 await self._expire(room)
             elif room.state == "finished" and now - room.finished_at > FINISHED_TTL:
                 self._destroy(room)
+

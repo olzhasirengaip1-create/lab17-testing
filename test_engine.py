@@ -41,14 +41,7 @@ class FakeDB:
         self.games = []
 
     async def record_game(self, p1, p2, winner_id, duration, moves, reason, rated, room_id=""):
-        self.games.append({
-            "p1": p1,
-            "p2": p2,
-            "winner": winner_id,
-            "reason": reason,
-            "rated": rated,
-            "moves": moves
-        })
+        self.games.append(dict(p1=p1, p2=p2, winner=winner_id, reason=reason, rated=rated, moves=moves))
         return {p[0]: (1000, 1016 if p[0] == winner_id else 984) if rated else (1000, 1000) for p in (p1, p2)}
 
 
@@ -321,9 +314,9 @@ def test_new_tab_replaces_old_connection():
         mgr = Manager(FakeDB())
         a, _, room = await start_match(mgr)
         a2 = client(1)
-        await say(mgr, a2, type="join")                                    # без resume — всё равно вернём в партию
+        await say(mgr, a2, type="join")  # Возвращаем игрока в партию
         assert a.ws.closed and a2.ws.last("state")["state"] == "playing"
-        await mgr.on_disconnect(a)                                         # «хвост» старой вкладки ничего не ломает
+        await mgr.on_disconnect(a)  # Старая вкладка не должна влиять на игру
         assert room.player_by_uid(1).ws is a2.ws
 
     run(scenario())
@@ -381,7 +374,7 @@ def test_notifier_called_when_turn_passes_to_disconnected_player():
         room.turn = room.players.index(room.player_by_uid(2))              # ходит Боря
         a.ws.closed = True
         await mgr.on_disconnect(a)
-        await say(mgr, b, type="shot", r=9, c=9)                           # промах → ход Ани (она свернула игру)
+        await say(mgr, b, type="shot", r=9, c=9)  # Промах → ход Ани
         await asyncio.sleep(0.02)
         assert calls == [1]
         await mgr.shutdown()
