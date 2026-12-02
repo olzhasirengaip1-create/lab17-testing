@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Морской бой</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="banner" class="banner" hidden></div>
+  <div id="opp-banner" class="banner warn" hidden></div>
+
+  <!-- Меню -->
+  <section id="screen-menu" class="screen">
+    <h1>⚓ Морской бой</h1>
+    <div id="me-card" class="card muted">Загрузка статистики…</div>
+    <button id="btn-quick" class="btn">⚡ Быстрая игра</button>
+    <button id="btn-friend" class="btn">👥 Играть с другом</button>
+    <button id="btn-bot" class="btn secondary">🤖 Игра с компьютером</button>
+    <button id="btn-board" class="btn secondary">🏆 Лидерборд</button>
+  </section>
+
+  <!-- Ожидание соперника -->
+  <section id="screen-wait" class="screen" hidden>
+    <h2 id="wait-title">Ищем соперника…</h2>
+    <div class="spinner"></div>
+    <div id="wait-timer" class="big">00:00</div>
+    <div id="invite-box" hidden>
+      <p class="muted">Отправьте ссылку другу — он попадёт сразу в эту комнату. Ссылка действует 10 минут.</p>
+      <button id="btn-invite" class="btn">📨 Пригласить</button>
+      <button id="btn-copy" class="btn secondary">🔗 Скопировать ссылку</button>
+    </div>
+    <button id="btn-cancel" class="btn danger">Отмена</button>
+  </section>
+
+  <!-- Расстановка -->
+  <section id="screen-place" class="screen" hidden>
+    <div id="place-info" class="info"></div>
+    <div id="place-hint" class="muted small">Выберите корабль из дока и коснитесь клетки поля. Двойной тап по кораблю — поворот.</div>
+    <div class="grid" id="place-board"></div>
+    <div id="dock" class="dock"></div>
+    <div class="row">
+      <button id="btn-rotate" class="btn secondary">🔄 Повернуть</button>
+      <button id="btn-random" class="btn secondary">🎲 Случайно</button>
+      <button id="btn-clear" class="btn secondary">🧹 Сбросить</button>
+    </div>
+    <button id="btn-ready" class="btn" hidden>Готов</button>
+    <button id="btn-place-leave" class="btn danger small-btn">Сдаться и выйти</button>
+  </section>
+
+  <!-- Игра -->
+  <section id="screen-game" class="screen" hidden>
+    <div class="topbar">
+      <div id="opp-name" class="opp"></div>
+      <div id="counters" class="counters"></div>
+    </div>
+    <div class="turnbar">
+      <span id="turn-text" class="turn"></span>
+      <span id="timer" class="timer"></span>
+    </div>
+    <div class="label">Поле соперника</div>
+    <div class="grid" id="enemy"></div>
+    <div class="label">Ваше поле</div>
+    <div class="grid small" id="mine"></div>
+    <button id="btn-surrender" class="btn danger small-btn">🏳️ Сдаться</button>
+
+    <div id="over" class="overlay" hidden>
+      <div class="card over-card">
+        <div id="over-title" class="big"></div>
+        <div id="over-reason" class="muted"></div>
+        <div id="over-rating" class="rating"></div>
+        <div id="over-note" class="muted small">Расстановка соперника показана на его поле.</div>
+        <button id="btn-rematch" class="btn">🔁 Реванш</button>
+        <button id="btn-menu" class="btn secondary">В меню</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Лидерборд -->
+  <section id="screen-board" class="screen" hidden>
+    <h2>🏆 Топ-20</h2>
+    <div id="board-list" class="card"></div>
+    <button id="btn-board-back" class="btn secondary">← В меню</button>
+  </section>
+
+  <!-- Приглашение недоступно -->
+  <section id="screen-unavail" class="screen" hidden>
+    <h2>😕 Не получилось войти</h2>
+    <p id="unavail-text" class="muted"></p>
+    <button id="btn-new-game" class="btn">⚡ Начать новую игру</button>
+    <button id="btn-unavail-menu" class="btn secondary">В меню</button>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
